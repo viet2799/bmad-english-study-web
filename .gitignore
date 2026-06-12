@@ -1,0 +1,12 @@
+.DS_Store
+
+node_modules
+
+fe/.next
+fe/node_modules
+fe/out
+fe/build
+
+be/node_modules
+be/dist
+be/.env

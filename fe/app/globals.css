@@ -1,0 +1,395 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-display);
+  --font-sans: var(--font-body);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body), sans-serif;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.85), transparent 18%),
+    radial-gradient(circle at 82% 14%, rgba(254, 240, 138, 0.45), transparent 16%),
+    radial-gradient(circle at 72% 74%, rgba(253, 164, 175, 0.18), transparent 20%);
+  animation: skyPulse 9s ease-in-out infinite;
+  z-index: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+}
+
+.font-display {
+  font-family: var(--font-display), cursive;
+}
+
+.motion-rise {
+  opacity: 0;
+  transform: translateY(28px) scale(0.98);
+  animation: riseIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.motion-pop {
+  opacity: 0;
+  transform: translateY(18px) scale(0.92);
+  animation: popIn 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.motion-float {
+  animation: floaty 4.8s ease-in-out infinite;
+}
+
+.motion-wobble {
+  transform-origin: center;
+  animation: wobbleSoft 5.2s ease-in-out infinite;
+}
+
+.motion-glow {
+  animation: glowPulse 4.6s ease-in-out infinite;
+}
+
+.doodle-orb {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(2px);
+  opacity: 0.75;
+  animation: drift 11s ease-in-out infinite;
+}
+
+.reveal-block {
+  opacity: 0;
+  transform: translateY(32px) scale(0.96);
+  transition:
+    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-block.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.surface-card {
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.84);
+  box-shadow: 0 20px 55px rgba(15, 23, 42, 0.08);
+  backdrop-filter: blur(14px);
+  animation: cardBreath 5.2s ease-in-out infinite;
+}
+
+.arcade-panel {
+  position: relative;
+  overflow: hidden;
+}
+
+.arcade-panel::before {
+  content: "";
+  position: absolute;
+  right: -8%;
+  bottom: -44%;
+  width: 15rem;
+  height: 15rem;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.16) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.float-target {
+  animation: floatTarget 2.8s ease-in-out infinite;
+}
+
+.float-target:nth-child(2n) {
+  animation-delay: 180ms;
+}
+
+.float-target:nth-child(3n) {
+  animation-delay: 360ms;
+}
+
+.shot-target {
+  animation-name: shotTargetMove;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.memory-card {
+  perspective: 1200px;
+  overflow: hidden;
+}
+
+.memory-card-inner {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  transform-style: preserve-3d;
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.memory-card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.memory-card-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.memory-card-face.back {
+  transform: rotateY(180deg);
+}
+
+.hover-lift {
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease,
+    border-color 220ms ease,
+    background-color 220ms ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.12);
+}
+
+.hero-title {
+  animation: heroBob 4.5s ease-in-out infinite;
+}
+
+.hero-subtitle {
+  animation: heroFade 3.8s ease-in-out infinite;
+}
+
+.game-card:hover .game-card-icon {
+  animation: bounceTilt 0.65s ease;
+}
+
+.topic-card:hover .topic-card-icon {
+  animation: bounceTilt 0.7s ease;
+}
+
+@keyframes riseIn {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes popIn {
+  60% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.02);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes wobbleSoft {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  25% {
+    transform: rotate(-2deg);
+  }
+
+  75% {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes glowPulse {
+  0%,
+  100% {
+    box-shadow: 0 12px 0 rgba(226, 232, 240, 0.9), 0 22px 45px rgba(15, 23, 42, 0.08);
+  }
+
+  50% {
+    box-shadow: 0 14px 0 rgba(226, 232, 240, 0.8), 0 28px 55px rgba(56, 189, 248, 0.16);
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(10px, -16px, 0) scale(1.06);
+  }
+}
+
+@keyframes floatTarget {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+
+  50% {
+    transform: translateY(-10px) scale(1.04);
+  }
+}
+
+@keyframes shotTargetMove {
+  0% {
+    transform: translate3d(var(--shot-start-x, -12%), 0, 0) scale(1);
+  }
+
+  25% {
+    transform: translate3d(25%, calc(var(--shot-bob-y, 10px) * -1), 0) scale(1.015);
+  }
+
+  50% {
+    transform: translate3d(50%, var(--shot-bob-y, 10px), 0) scale(1);
+  }
+
+  75% {
+    transform: translate3d(75%, calc(var(--shot-bob-y, 10px) * -0.6), 0) scale(1.015);
+  }
+
+  100% {
+    transform: translate3d(var(--shot-end-x, 105%), 0, 0) scale(1);
+  }
+}
+
+@keyframes cardBreath {
+  0%,
+  100% {
+    box-shadow: 0 20px 55px rgba(15, 23, 42, 0.08);
+  }
+
+  50% {
+    box-shadow: 0 26px 68px rgba(14, 165, 233, 0.12);
+  }
+}
+
+@keyframes heroBob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes heroFade {
+  0%,
+  100% {
+    opacity: 0.92;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes bounceTilt {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+
+  35% {
+    transform: translateY(-8px) rotate(-6deg) scale(1.06);
+  }
+
+  70% {
+    transform: translateY(0) rotate(4deg) scale(0.98);
+  }
+
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes skyPulse {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body::before,
+  .motion-rise,
+  .motion-pop,
+  .motion-float,
+  .motion-wobble,
+  .motion-glow,
+  .doodle-orb,
+  .float-target,
+  .surface-card,
+  .hero-title,
+  .hero-subtitle,
+  .memory-card-inner,
+  .shot-target,
+  .game-card:hover .game-card-icon,
+  .topic-card:hover .topic-card-icon {
+    animation: none !important;
+  }
+
+  .motion-rise,
+  .motion-pop,
+  .reveal-block {
+    opacity: 1;
+    transform: none;
+  }
+}
